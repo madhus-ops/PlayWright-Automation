@@ -9,9 +9,7 @@ test.describe('Automation Practice radio buttons', () => {
 
     await practicePage.goto();
 
-    await Promise.all(
-      radioButtonNames.map((name) => practicePage.expectRadioButtonReady(name)),
-    );
+    await Promise.all(radioButtonNames.map((name) => practicePage.expectRadioButtonReady(name)));
     await practicePage.expectRadioButtonState('Radio1', false);
     await practicePage.expectRadioButtonState('Radio2', false);
     await practicePage.expectRadioButtonState('Radio3', false);

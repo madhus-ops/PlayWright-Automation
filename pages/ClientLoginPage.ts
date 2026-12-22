@@ -1,22 +1,20 @@
 import { type Locator, type Page } from '@playwright/test';
+import { BasePage } from './BasePage';
 
-export class ClientLoginPage {
-  private readonly page: Page;
+export class ClientLoginPage extends BasePage {
   private readonly emailInput: Locator;
   private readonly passwordInput: Locator;
   private readonly loginButton: Locator;
 
   constructor(page: Page) {
-    this.page = page;
+    super(page);
     this.emailInput = page.locator('#userEmail');
     this.passwordInput = page.locator('#userPassword');
     this.loginButton = page.locator('#login');
   }
 
   async goto(): Promise<void> {
-    await this.page.goto('https://rahulshettyacademy.com/client/', {
-      waitUntil: 'domcontentloaded',
-    });
+    await this.navigate('/client/');
   }
 
   async login(email: string, password: string): Promise<void> {

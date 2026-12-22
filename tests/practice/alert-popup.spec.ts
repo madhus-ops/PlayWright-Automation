@@ -13,9 +13,7 @@ test.describe('Automation Practice alert popups', () => {
 
     expect(dialog.type).toBe('alert');
     expect(dialog.message).toContain(name);
-    expect(dialog.message).toBe(
-      `Hello ${name}, share this practice page and share your knowledge`,
-    );
+    expect(dialog.message).toBe(`Hello ${name}, share this practice page and share your knowledge`);
   });
 
   test('accepts the confirmation dialog and remains on the practice page', async ({ page }) => {

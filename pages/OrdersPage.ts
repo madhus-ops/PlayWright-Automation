@@ -1,12 +1,12 @@
 import { expect, type Locator, type Page } from '@playwright/test';
+import { BasePage } from './BasePage';
 
-export class OrdersPage {
-  private readonly page: Page;
+export class OrdersPage extends BasePage {
   private readonly ordersButton: Locator;
   private readonly orderDetailsId: Locator;
 
   constructor(page: Page) {
-    this.page = page;
+    super(page);
     this.ordersButton = page.getByRole('button', { name: 'ORDERS' });
     this.orderDetailsId = page.locator('.col-text');
   }

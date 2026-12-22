@@ -1,4 +1,11 @@
-import { defineConfig } from '@playwright/test';
+import { defineConfig, devices } from '@playwright/test';
+import { env } from './utils/env';
+
+const browserDevices = {
+  chromium: devices['Desktop Chrome'],
+  firefox: devices['Desktop Firefox'],
+  webkit: devices['Desktop Safari'],
+} as const;
 
 export default defineConfig({
   testDir: './tests',
@@ -12,15 +19,33 @@ export default defineConfig({
   reporter: [
     ['list'],
     ['html', { open: 'never', outputFolder: 'playwright-report' }],
-    ['./reporters/ExtentReporter.ts', {
-      outputFile: 'extent-report/index.html',
-      title: 'Playwright Extent Report',
-    }],
+    [
+      './reporters/ExtentReporter.ts',
+      {
+        outputFile: 'extent-report/index.html',
+        title: 'Playwright Extent Report',
+      },
+    ],
   ],
   use: {
-    browserName: 'chromium',
+    baseURL: env.baseUrl,
     headless: !!process.env.CI,
     screenshot: 'only-on-failure',
     trace: 'retain-on-failure',
   },
+  projects: [
+    { name: 'setup', testMatch: /.*\.setup\.ts/ },
+    ...env.browsers.map((name) => {
+      const device = browserDevices[name as keyof typeof browserDevices];
+      if (!device) {
+        throw new Error(`Unknown browser "${name}" in BROWSERS. Use chromium, firefox or webkit.`);
+      }
+      return {
+        name,
+        use: { ...device },
+        dependencies: ['setup'],
+        testIgnore: /.*\.setup\.ts/,
+      };
+    }),
+  ],
 });

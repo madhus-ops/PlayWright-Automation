@@ -1,6 +1,7 @@
 import { expect, type Locator, type Page } from '@playwright/test';
+import { BasePage } from './BasePage';
 
-export class ClientProductDetailsPage {
+export class ClientProductDetailsPage extends BasePage {
   private readonly addToCartButton: Locator;
   private readonly continueShoppingLink: Locator;
   private readonly detailsSection: Locator;
@@ -9,6 +10,7 @@ export class ClientProductDetailsPage {
   private readonly shareSection: Locator;
 
   constructor(page: Page) {
+    super(page);
     this.addToCartButton = page.getByRole('button', { name: /add to cart/i });
     this.continueShoppingLink = page.getByRole('link', { name: 'Continue Shopping' });
     this.detailsSection = page.locator('.border-product').filter({ hasText: 'product details' });

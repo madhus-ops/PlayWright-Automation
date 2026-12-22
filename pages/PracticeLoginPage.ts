@@ -1,7 +1,7 @@
 import { expect, type BrowserContext, type Locator, type Page } from '@playwright/test';
+import { BasePage } from './BasePage';
 
-export class PracticeLoginPage {
-  readonly page: Page;
+export class PracticeLoginPage extends BasePage {
   readonly context?: BrowserContext;
   readonly userName: Locator;
   private readonly password: Locator;
@@ -15,7 +15,7 @@ export class PracticeLoginPage {
   private readonly okayButton: Locator;
 
   constructor(page: Page, context?: BrowserContext) {
-    this.page = page;
+    super(page);
     this.context = context;
     this.userName = page.locator('#username');
     this.password = page.locator("[type='password']");
@@ -30,9 +30,7 @@ export class PracticeLoginPage {
   }
 
   async goto(): Promise<void> {
-    await this.page.goto('https://rahulshettyacademy.com/loginpagePractise/', {
-      waitUntil: 'domcontentloaded',
-    });
+    await this.navigate('/loginpagePractise/');
   }
 
   async login(username: string, password: string): Promise<void> {

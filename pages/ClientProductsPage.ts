@@ -1,6 +1,7 @@
 import { expect, type Locator, type Page } from '@playwright/test';
+import { BasePage } from './BasePage';
 
-export class ClientProductsPage {
+export class ClientProductsPage extends BasePage {
   private readonly productCards: Locator;
   private readonly productTitles: Locator;
   private readonly cartLink: Locator;
@@ -8,11 +9,17 @@ export class ClientProductsPage {
   private readonly logoutMessage: Locator;
 
   constructor(page: Page) {
+    super(page);
     this.productCards = page.locator('.card-body');
     this.productTitles = page.locator('.card-body b');
     this.cartLink = page.locator("[routerlink*='cart']");
     this.signOutButton = page.getByText('Sign Out', { exact: true });
     this.logoutMessage = page.getByText('Logout Successfully');
+  }
+
+  async goto(): Promise<void> {
+    await this.navigate('/client/dashboard/dash');
+    await this.waitForProducts();
   }
 
   async waitForProducts(): Promise<void> {

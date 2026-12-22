@@ -1,13 +1,13 @@
 import { expect, type Locator, type Page } from '@playwright/test';
+import { BasePage } from './BasePage';
 
-export class CartPage {
-  private readonly page: Page;
+export class CartPage extends BasePage {
   private readonly checkoutButton: Locator;
   private readonly deleteButton: Locator;
   private readonly emptyCartMessage: Locator;
 
   constructor(page: Page) {
-    this.page = page;
+    super(page);
     this.checkoutButton = page.getByText('Checkout', { exact: true });
     this.deleteButton = page.locator('button.btn-danger');
     this.emptyCartMessage = page.getByText('No Products in Your Cart !');

@@ -1,0 +1,5 @@
+node_modules
+playwright-report
+extent-report
+test-results
+package-lock.json

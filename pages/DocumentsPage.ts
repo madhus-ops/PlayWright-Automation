@@ -1,9 +1,11 @@
 import { type Locator, type Page } from '@playwright/test';
+import { BasePage } from './BasePage';
 
-export class DocumentsPage {
+export class DocumentsPage extends BasePage {
   private readonly instructionText: Locator;
 
   constructor(page: Page) {
+    super(page);
     this.instructionText = page.locator('.red');
   }
 

@@ -1,4 +1,5 @@
 import { expect, type Locator, type Page } from '@playwright/test';
+import { BasePage } from './BasePage';
 
 type VisibilityOptions = {
   timeout?: number;
@@ -9,8 +10,7 @@ type PracticeFormData = {
   password: string;
 };
 
-export class AngularPracticePage {
-  private readonly page: Page;
+export class AngularPracticePage extends BasePage {
   private readonly iceCreamCheckbox: Locator;
   private readonly employedRadio: Locator;
   private readonly genderDropdown: Locator;
@@ -21,7 +21,7 @@ export class AngularPracticePage {
   private readonly shopHeading: Locator;
 
   constructor(page: Page) {
-    this.page = page;
+    super(page);
     this.iceCreamCheckbox = page.getByLabel('Check me out if you Love IceCreams!');
     this.employedRadio = page.getByLabel('Employed');
     this.genderDropdown = page.getByLabel('Gender');
@@ -33,7 +33,7 @@ export class AngularPracticePage {
   }
 
   async goto(): Promise<void> {
-    await this.page.goto('https://rahulshettyacademy.com/angularpractice/');
+    await this.navigate('/angularpractice/');
   }
 
   async completePracticeForm({ gender, password }: PracticeFormData): Promise<void> {

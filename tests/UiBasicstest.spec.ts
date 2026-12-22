@@ -3,32 +3,22 @@ import { DocumentsPage } from '../pages/DocumentsPage';
 import { PracticeLoginPage } from '../pages/PracticeLoginPage';
 import { invalidPracticeUser, practiceUser } from '../utils/testData';
 
-test.describe('Practice login page', () => {
-  test('validates login and displays products', async ({ browser }) => {
-    const context = await browser.newContext();
-    const page = await context.newPage();
+test.describe('Practice login page', { tag: '@regression' }, () => {
+  test('validates login and displays products', async ({ page, context }) => {
     const loginPage = new PracticeLoginPage(page, context);
 
     await loginPage.goto();
-    console.log(await page.title());
+    await expect(page).toHaveTitle(/Login/i);
 
     await loginPage.login(invalidPracticeUser.username, invalidPracticeUser.password);
     await loginPage.expectIncorrectLogin();
 
     await loginPage.loginAsShopper(practiceUser.username, practiceUser.password);
-    console.log(await loginPage.getProductTitles());
-
-    await context.close();
+    expect((await loginPage.getProductTitles()).length).toBeGreaterThan(0);
   });
 });
 
-test('page playwright test', async ({ page }) => {
-  await page.goto('https://google.com/');
-  console.log(await page.title());
-  await expect(page).toHaveTitle('Google');
-});
-
-test('UI controls', async ({ page }) => {
+test('UI controls', { tag: '@regression' }, async ({ page }) => {
   const loginPage = new PracticeLoginPage(page);
 
   await loginPage.goto();
@@ -38,9 +28,7 @@ test('UI controls', async ({ page }) => {
   await loginPage.expectDocumentLinkBlinking();
 });
 
-test('Child window handled', async ({ browser }) => {
-  const context = await browser.newContext();
-  const page = await context.newPage();
+test('Child window handled', { tag: '@regression' }, async ({ page, context }) => {
   const loginPage = new PracticeLoginPage(page, context);
 
   await loginPage.goto();
@@ -48,8 +36,5 @@ test('Child window handled', async ({ browser }) => {
   const domain = await documentPage.getSuggestedEmailDomain();
 
   await loginPage.fillUsername(domain);
-  console.log(await loginPage.userName.inputValue());
   await loginPage.expectUsername(domain);
-
-  await context.close();
 });

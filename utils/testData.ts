@@ -1,16 +1,27 @@
+import { env } from './env';
+
 export const practiceUser = {
-  username: 'rahulshettyacademy',
-  password: 'Learning@830$3mK2',
+  get username() {
+    return env.practiceUser.username;
+  },
+  get password() {
+    return env.practiceUser.password;
+  },
 };
 
+// Intentionally invalid credentials used for negative tests.
 export const invalidPracticeUser = {
-  username: 'madhu',
-  password: 'password123',
+  username: 'invalid-user',
+  password: 'invalid-password',
 };
 
 export const clientUser = {
-  email: 'madhu@test.com',
-  password: 'Madhu@123',
+  get email() {
+    return env.clientUser.email;
+  },
+  get password() {
+    return env.clientUser.password;
+  },
 };
 
 export const products = {

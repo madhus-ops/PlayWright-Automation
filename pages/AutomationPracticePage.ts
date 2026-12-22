@@ -1,4 +1,6 @@
 import { expect, type Dialog, type Locator, type Page } from '@playwright/test';
+import { env } from '../utils/env';
+import { BasePage } from './BasePage';
 
 const checkboxIds: Record<string, string> = {
   Option1: 'checkBoxOption1',
@@ -17,8 +19,7 @@ export type DialogDetails = {
   type: ReturnType<Dialog['type']>;
 };
 
-export class AutomationPracticePage {
-  private readonly page: Page;
+export class AutomationPracticePage extends BasePage {
   private readonly nameInput: Locator;
   private readonly alertButton: Locator;
   private readonly confirmButton: Locator;
@@ -34,7 +35,7 @@ export class AutomationPracticePage {
   private readonly dropdown: Locator;
 
   constructor(page: Page) {
-    this.page = page;
+    super(page);
     this.nameInput = page.locator('#name');
     this.alertButton = page.locator('#alertbtn');
     this.confirmButton = page.locator('#confirmbtn');
@@ -53,9 +54,7 @@ export class AutomationPracticePage {
   }
 
   async goto(): Promise<void> {
-    await this.page.goto('https://rahulshettyacademy.com/AutomationPractice/', {
-      waitUntil: 'domcontentloaded',
-    });
+    await this.navigate('/AutomationPractice/');
     await expect(this.practicePageHeading).toBeVisible();
   }
 
@@ -81,10 +80,7 @@ export class AutomationPracticePage {
   }
 
   async expectMouseHoverOptionsHidden(): Promise<void> {
-    await Promise.all([
-      expect(this.topLink).toBeHidden(),
-      expect(this.reloadLink).toBeHidden(),
-    ]);
+    await Promise.all([expect(this.topLink).toBeHidden(), expect(this.reloadLink).toBeHidden()]);
   }
 
   async hoverOverMouseHoverButton(): Promise<void> {
@@ -92,10 +88,7 @@ export class AutomationPracticePage {
   }
 
   async expectMouseHoverOptionsVisible(): Promise<void> {
-    await Promise.all([
-      expect(this.topLink).toBeVisible(),
-      expect(this.reloadLink).toBeVisible(),
-    ]);
+    await Promise.all([expect(this.topLink).toBeVisible(), expect(this.reloadLink).toBeVisible()]);
   }
 
   async clickTop(): Promise<void> {
@@ -108,10 +101,7 @@ export class AutomationPracticePage {
   }
 
   async clickReload(): Promise<void> {
-    await Promise.all([
-      this.page.waitForEvent('load'),
-      this.reloadLink.click(),
-    ]);
+    await Promise.all([this.page.waitForEvent('load'), this.reloadLink.click()]);
   }
 
   async expectPracticePageAvailable(): Promise<void> {
@@ -147,7 +137,7 @@ export class AutomationPracticePage {
       throw new Error('The Automation Practice iframe was not found.');
     }
 
-    await frame.goto('https://legacy.rahulshettyacademy.com/lifetime-access', {
+    await frame.goto(`${env.legacyBaseUrl}/lifetime-access`, {
       waitUntil: 'domcontentloaded',
     });
   }
@@ -292,10 +282,7 @@ export class AutomationPracticePage {
     await expect(this.suggestionInput).toHaveValue(country);
   }
 
-  private async handleDialog(
-    trigger: Locator,
-    accept: boolean,
-  ): Promise<DialogDetails> {
+  private async handleDialog(trigger: Locator, accept: boolean): Promise<DialogDetails> {
     const dialogHandled = new Promise<DialogDetails>((resolve, reject) => {
       this.page.once('dialog', async (dialog) => {
         const details: DialogDetails = {

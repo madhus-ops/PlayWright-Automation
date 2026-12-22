@@ -10,7 +10,9 @@ test.describe('Automation Practice checkboxes', () => {
     await practicePage.goto();
 
     await Promise.all(checkboxLabels.map((label) => practicePage.expectCheckboxReady(label)));
-    await Promise.all(checkboxLabels.map((label) => practicePage.expectCheckboxState(label, false)));
+    await Promise.all(
+      checkboxLabels.map((label) => practicePage.expectCheckboxState(label, false)),
+    );
   });
 
   test('selects Option1 without selecting the other checkboxes', async ({ page }) => {

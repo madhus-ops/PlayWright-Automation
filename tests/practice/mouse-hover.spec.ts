@@ -12,8 +12,7 @@ test.describe('Automation Practice mouse hover menu', () => {
     await practicePage.hoverOverMouseHoverButton();
 
     await practicePage.expectMouseHoverOptionsVisible();
-  // await page.pause();
-
+    // await page.pause();
   });
 
   test('returns to the top of the page using the Top option', async ({ page }) => {
@@ -26,7 +25,6 @@ test.describe('Automation Practice mouse hover menu', () => {
     await practicePage.clickTop();
 
     await practicePage.expectPageAtTop();
-   
   });
 
   test('reloads the practice page using the Reload option', async ({ page }) => {
